@@ -31,6 +31,8 @@ export interface ContactPerson {
   initials: string;
 }
 
+export const CONTACT_EMAIL = 'contact.finvantasolutions@gmail.com';
+
 export const CONTACTS: ContactPerson[] = [
   {
     name: 'Dhruv Kanbi',

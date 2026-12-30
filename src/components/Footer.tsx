@@ -1,4 +1,4 @@
-import { CONTACTS, SERVICES } from '../data/servicesData';
+import { CONTACT_EMAIL, CONTACTS, SERVICES } from '../data/servicesData';
 
 interface FooterProps {
   onSelectService: (serviceId: string) => void;
@@ -36,7 +36,7 @@ export default function Footer({ onSelectService }: FooterProps) {
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-normal text-[#B6AECB]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <span>Contact:</span>
-            {CONTACTS.map((person, idx) => (
+            {CONTACTS.map((person) => (
               <span key={person.phoneDisplay} className="inline-flex items-center gap-4">
                 <a
                   href={person.phoneHref}
@@ -45,13 +45,17 @@ export default function Footer({ onSelectService }: FooterProps) {
                   {person.name} —{' '}
                   <span className="font-mono tabular-nums">{person.phoneDisplay}</span>
                 </a>
-                {idx < CONTACTS.length - 1 && (
-                  <span aria-hidden="true" className="text-white/25">
-                    ·
-                  </span>
-                )}
+                <span aria-hidden="true" className="text-white/25">
+                  ·
+                </span>
               </span>
             ))}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hover:text-white transition-colors"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </div>
 
           <p className="text-[#8B82A6] whitespace-nowrap">
