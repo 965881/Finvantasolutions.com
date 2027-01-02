@@ -1,5 +1,4 @@
 import { useState, useCallback } from 'react';
-import { MotionConfig } from 'framer-motion';
 import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
 import Footer from './components/Footer';
@@ -16,19 +15,17 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F7F6FB] text-[#110D24]">
-        <main className="flex-1">
-          <HeroSection />
+    <div className="min-h-screen flex flex-col bg-[#F7F6FB] text-[#110D24]">
+      <main className="flex-1">
+        <HeroSection />
 
-          <ServicesSection
-            selectedFilter={selectedFilter}
-            onChangeFilter={setSelectedFilter}
-          />
-        </main>
+        <ServicesSection
+          selectedFilter={selectedFilter}
+          onChangeFilter={setSelectedFilter}
+        />
+      </main>
 
-        <Footer onSelectService={handleSelectService} />
-      </div>
-    </MotionConfig>
+      <Footer onSelectService={handleSelectService} />
+    </div>
   );
 }

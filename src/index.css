@@ -34,3 +34,22 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes subtleRise {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-subtle-rise {
+  animation: subtleRise 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-subtle-rise {
+    animation: none;
+  }
+}

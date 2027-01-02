@@ -1,9 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import heroBackgroundImage from '../assets/images/automation_workflow_contrast_1798641054274.jpg';
 import { WHO_WE_SUPPORT } from '../data/servicesData';
-
-const HERO_BACKGROUND_IMAGE =
-  '/src/assets/images/automation_workflow_contrast_1798641054274.jpg';
 
 export default function HeroSection() {
   const [imageError, setImageError] = useState(false);
@@ -16,9 +13,12 @@ export default function HeroSection() {
       {/* Full-bleed contrasting workflow background image */}
       {!imageError && (
         <img
-          src={HERO_BACKGROUND_IMAGE}
-          alt=""
-          aria-hidden="true"
+          src={heroBackgroundImage}
+          alt="Abstract dark glass and glowing violet, coral, and amber pathways representing accounting and business process automation"
+          width={1376}
+          height={768}
+          fetchPriority="high"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
           className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-75 scale-[1.02]"
@@ -40,12 +40,7 @@ export default function HeroSection() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 1, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl"
-        >
+        <div className="max-w-3xl animate-subtle-rise">
           <p className="font-sans text-sm sm:text-[15px] font-medium tracking-[0.015em] leading-relaxed mb-4">
             <span className="text-[#E2DCF3]">finvantasolutions.com</span>
             <span aria-hidden="true" className="mx-2.5 text-white/40">
@@ -79,24 +74,19 @@ export default function HeroSection() {
           </p>
 
           <div className="mt-6 pt-6 border-t border-white/15 max-w-[60ch]">
-            <p className="font-sans text-sm sm:text-[15px] font-medium tracking-[0.015em] text-[#FBBF24] mb-2">
+            <h2 className="font-sans text-sm sm:text-[15px] font-medium tracking-[0.015em] text-[#FBBF24] mb-2">
               Services We Provide
-            </p>
+            </h2>
             <p className="font-sans text-base sm:text-lg font-normal text-[#EAE5F5] leading-relaxed">
               Practical digital solutions for accounting firms and growing businesses.
-              We help streamline operations through automation, insightful reporting,
-              custom software and website solutions.
+              We help streamline operations through accounting automation, insightful
+              reporting, custom software and website solutions.
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Clean typographic Who We Support row */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6"
-        >
+        <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
           <span className="font-sans text-sm font-medium text-[#FBBF24] whitespace-nowrap shrink-0">
             Who We Support
           </span>
@@ -112,7 +102,7 @@ export default function HeroSection() {
               </span>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
