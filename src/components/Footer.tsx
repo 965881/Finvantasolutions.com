@@ -1,10 +1,7 @@
-import { CONTACT_EMAIL, CONTACTS, SERVICES } from '../data/servicesData';
+import { CONTACT_EMAIL, CONTACTS } from '../data/servicesData';
+import { ALL_SERVICE_PAGE_LIST } from '../data/pagesData';
 
-interface FooterProps {
-  onSelectService: (serviceId: string) => void;
-}
-
-export default function Footer({ onSelectService }: FooterProps) {
+export default function Footer() {
   return (
     <footer
       id="footer"
@@ -19,17 +16,31 @@ export default function Footer({ onSelectService }: FooterProps) {
             finvantasolutions<span className="text-[#E8436A]">.com</span>
           </a>
 
-          <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-normal text-[#D4CEE6]">
-            {SERVICES.map((service) => (
-              <button
-                key={service.id}
-                type="button"
-                onClick={() => onSelectService(service.id)}
-                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-normal text-[#D4CEE6]"
+          >
+            {ALL_SERVICE_PAGE_LIST.map((page) => (
+              <a
+                key={page.slug}
+                href={page.url}
+                className="hover:text-white transition-colors whitespace-nowrap"
               >
-                {service.shortTitle}
-              </button>
+                {page.navLabel}
+              </a>
             ))}
+            <a
+              href="/about/"
+              className="hover:text-white transition-colors whitespace-nowrap"
+            >
+              About Us
+            </a>
+            <a
+              href="/contact/"
+              className="hover:text-white transition-colors whitespace-nowrap"
+            >
+              Contact
+            </a>
           </nav>
         </div>
 

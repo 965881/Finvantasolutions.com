@@ -5,8 +5,31 @@ import {
   Globe,
   Check,
   LayoutGrid,
+  ArrowRight,
 } from 'lucide-react';
 import { SERVICES, type ServiceArea } from '../data/servicesData';
+
+const SERVICE_PAGE_LINKS: Record<string, { label: string; href: string }[]> = {
+  automation: [
+    { label: 'Accounting Automation', href: '/services/accounting-automation/' },
+    {
+      label: 'Business Process Automation',
+      href: '/services/business-process-automation/',
+    },
+  ],
+  reporting: [
+    { label: 'Financial Reporting & MIS', href: '/services/financial-reporting-mis/' },
+  ],
+  software: [
+    {
+      label: 'AI-Powered Business Solutions',
+      href: '/services/ai-powered-business-solutions/',
+    },
+  ],
+  websites: [
+    { label: 'Website Development', href: '/services/website-development/' },
+  ],
+};
 
 interface ServicesSectionProps {
   selectedFilter: string;
@@ -197,11 +220,28 @@ export default function ServicesSection({
                   </div>
 
                   {/* Typical Deliverables */}
-                  <div className="mt-6 pt-5 border-t border-[#EFEDF7] flex flex-col sm:flex-row sm:items-baseline gap-2 text-sm text-[#393253]">
-                    <span className="font-display font-bold text-[#110D24] whitespace-nowrap shrink-0">
-                      Typical deliverables:
-                    </span>
-                    <span>{service.deliverables}</span>
+                  <div className="mt-6 pt-5 border-t border-[#EFEDF7] flex flex-col gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 text-sm text-[#393253]">
+                      <span className="font-display font-bold text-[#110D24] whitespace-nowrap shrink-0">
+                        Typical deliverables:
+                      </span>
+                      <span>{service.deliverables}</span>
+                    </div>
+
+                    {SERVICE_PAGE_LINKS[service.id] && (
+                      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        {SERVICE_PAGE_LINKS[service.id].map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:text-[#D12F56] transition-colors whitespace-nowrap"
+                          >
+                            <span>View {link.label}</span>
+                            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </article>

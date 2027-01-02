@@ -39,6 +39,35 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          accountingAutomation: path.resolve(
+            __dirname,
+            'services/accounting-automation/index.html',
+          ),
+          financialReportingMis: path.resolve(
+            __dirname,
+            'services/financial-reporting-mis/index.html',
+          ),
+          businessProcessAutomation: path.resolve(
+            __dirname,
+            'services/business-process-automation/index.html',
+          ),
+          aiPoweredBusinessSolutions: path.resolve(
+            __dirname,
+            'services/ai-powered-business-solutions/index.html',
+          ),
+          websiteDevelopment: path.resolve(
+            __dirname,
+            'services/website-development/index.html',
+          ),
+          about: path.resolve(__dirname, 'about/index.html'),
+          contact: path.resolve(__dirname, 'contact/index.html'),
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
